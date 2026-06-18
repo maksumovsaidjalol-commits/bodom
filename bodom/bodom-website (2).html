@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bodom — Milliy Taomlar & Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F9F5EE;
+    --sand:  #EDE8DC;
+    --warm:  #C8A97E;
+    --dark:  #1C1A17;
+    --mid:   #4A4540;
+    --light: #8A8278;
+    --white: #FFFFFF;
+    --accent:#B8860B;
+    --hotel: #2C3E50;
+    --rest:  #5C3A1E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(249,245,238,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--sand);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--dark); text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--warm); }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    color: var(--mid); text-decoration: none;
+    font-size: 14px; font-weight: 400; letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--dark); }
+
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+
+  .lang-switcher { display: flex; gap: 4px; }
+  .lang-btn {
+    border: 1px solid var(--sand); background: transparent;
+    padding: 4px 10px; border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.06em;
+    cursor: pointer; color: var(--light);
+    transition: all 0.15s;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    background: var(--dark); color: var(--cream); border-color: var(--dark);
+  }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 1.5px;
+    background: var(--dark); transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 5vw 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(200,169,126,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 35% at 80% 20%, rgba(92,58,30,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.2em;
+    color: var(--warm); text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 10vw, 120px);
+    font-weight: 70; line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: italic; color: var(--warm);
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: var(--light); max-width: 540px;
+    margin: 0 auto 44px;
+    font-weight: 300;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--dark); color: var(--cream);
+    padding: 14px 32px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border: 1px solid var(--dark);
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--mid); border-color: var(--mid); }
+
+  .btn-outline {
+    background: transparent; color: var(--dark);
+    padding: 14px 32px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border: 1px solid var(--dark);
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--sand); }
+
+  .hero-divider {
+    width: 48px; height: 1px;
+    background: var(--warm); margin: 60px auto 0;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 5vw; }
+
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.25em;
+    color: var(--warm); text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--dark); margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-sub {
+    color: var(--light); font-size: 16px;
+    max-width: 500px; font-weight: 300;
+  }
+
+  /* ── BRANDS SECTION ── */
+  .brands-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+    border: 2px solid var(--sand);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .brand-card {
+    background: var(--white);
+    padding: 56px 48px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .brand-card:hover { background: var(--cream); }
+
+  .brand-card + .brand-card {
+    border-left: 2px solid var(--sand);
+  }
+
+  .brand-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; font-weight: 400;
+    color: var(--sand); line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .brand-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 20px;
+  }
+
+  .brand-icon.rest { background: #FAF0E6; }
+  .brand-icon.hotel { background: #EEF2F8; }
+
+  .brand-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700;
+    margin-bottom: 12px; line-height: 1.2;
+  }
+
+  .brand-card p {
+    color: var(--light); font-size: 15px;
+    font-weight: 300; margin-bottom: 28px;
+    line-height: 1.65;
+  }
+
+  .brand-link {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--dark); text-decoration: none;
+    border-bottom: 1px solid var(--warm);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .brand-link:hover { color: var(--warm); }
+
+  /* ── RESTAURANT SECTION ── */
+  .restaurant-section { background: var(--white); }
+
+  .rest-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: start;
+    margin-top: 60px;
+  }
+
+  .menu-category { margin-bottom: 36px; }
+
+  .menu-cat-title {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--warm);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--sand);
+    gap: 16px;
+  }
+
+  .menu-item:last-child { border-bottom: none; }
+
+  .menu-item-name { font-size: 15px; font-weight: 400; color: var(--dark); }
+  .menu-item-desc { font-size: 13px; color: var(--light); margin-top: 2px; }
+  .menu-item-price {
+    font-size: 14px; font-weight: 500; color: var(--mid);
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  .rest-info-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-bottom: 32px;
+  }
+
+  .info-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .info-card-label {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--light); margin-bottom: 6px;
+  }
+
+  .info-card-value {
+    font-size: 15px; font-weight: 500; color: var(--dark);
+    line-height: 1.4;
+  }
+
+  /* ── HOTEL SECTION ── */
+  .hotel-section { background: var(--dark); }
+
+  .hotel-section .section-label { color: var(--warm); }
+  .hotel-section .section-title { color: var(--cream); }
+  .hotel-section .section-sub { color: var(--light); }
+
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .room-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .room-card:hover { border-color: rgba(200,169,126,0.5); }
+
+  .room-img-placeholder {
+    height: 200px;
+    background: linear-gradient(135deg, rgba(200,169,126,0.15) 0%, rgba(44,62,80,0.3) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .room-img-placeholder::after {
+    content: attr(data-label);
+    position: absolute; bottom: 12px; left: 16px;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(200,169,126,0.8);
+  }
+
+  .room-body { padding: 24px; }
+
+  .room-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 500;
+    color: var(--cream); margin-bottom: 8px;
+  }
+
+  .room-desc {
+    font-size: 14px; color: rgba(255,255,255,0.45);
+    margin-bottom: 20px; line-height: 1.6;
+  }
+
+  .room-features {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .room-feat {
+    font-size: 11px; letter-spacing: 0.08em;
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.5);
+    padding: 4px 10px; border-radius: 20px;
+  }
+
+  .room-price {
+    font-size: 22px; font-weight: 500;
+    color: var(--warm);
+  }
+
+  .room-price span {
+    font-size: 13px; color: rgba(255,255,255,0.35); font-weight: 300;
+  }
+
+  .hotel-amenities {
+    margin-top: 72px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+
+  .amenity {
+    text-align: center;
+    padding: 28px 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+  }
+
+  .amenity-icon { font-size: 28px; margin-bottom: 12px; }
+  .amenity-name {
+    font-size: 14px; font-weight: 400;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ── BOOKING / CTA ── */
+  .booking-section {
+    background: var(--sand);
+    text-align: center;
+    padding: 100px 5vw;
+  }
+
+  .booking-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 40px; max-width: 860px; margin: 60px auto 0;
+    text-align: left;
+  }
+
+  .booking-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .booking-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; margin-bottom: 16px;
+  }
+
+  .booking-card p {
+    color: var(--light); font-size: 15px;
+    margin-bottom: 28px; font-weight: 300;
+  }
+
+  .booking-form-row {
+    margin-bottom: 16px;
+  }
+
+  .booking-form-row label {
+    display: block; font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--light);
+    margin-bottom: 6px;
+  }
+
+  .booking-form-row input,
+  .booking-form-row select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--sand);
+    border-radius: 6px;
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .booking-form-row input:focus,
+  .booking-form-row select:focus {
+    border-color: var(--warm);
+  }
+
+  .btn-full {
+    width: 100%; background: var(--dark); color: var(--cream);
+    padding: 13px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
+    border: none; cursor: pointer; margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .btn-full:hover { background: var(--mid); }
+
+  /* ── GALLERY STRIP ── */
+  .gallery-strip {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 260px;
+    gap: 4px;
+    margin-top: 60px;
+  }
+
+  .gallery-item {
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--sand);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    position: relative;
+  }
+
+  .gallery-item::after {
+    content: attr(data-caption);
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(28,26,23,0.55);
+    padding: 10px 14px;
+    font-size: 12px; color: rgba(255,255,255,0.8);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--white); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; margin-top: 60px;
+  }
+
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; margin-bottom: 24px;
+  }
+
+  .contact-row {
+    display: flex; gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .contact-row:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: var(--cream); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+
+  .contact-row-label { font-size: 12px; color: var(--light); }
+  .contact-row-val { font-size: 15px; font-weight: 400; color: var(--dark); }
+
+  .map-wrapper {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 380px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--sand);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.5);
+    padding: 60px 5vw 40px;
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--cream); margin-bottom: 12px;
+  }
+
+  .footer-brand-name span { color: var(--warm); }
+
+  .footer-brand-desc {
+    font-size: 14px; line-height: 1.6;
+    max-width: 260px; font-weight: 300;
+  }
+
+  .footer-col h5 {
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    color: rgba(255,255,255,0.45); text-decoration: none;
+    font-size: 14px; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--warm); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column; gap: 20px;
+      position: fixed; top: 68px; left: 0; right: 0;
+      background: var(--cream);
+      padding: 28px 5vw;
+      border-bottom: 1px solid var(--sand);
+    }
+    .hamburger { display: flex; }
+    .brands-grid { grid-template-columns: 1fr; }
+    .brand-card + .brand-card { border-left: none; border-top: 2px solid var(--sand); }
+    .rest-layout { grid-template-columns: 1fr; }
+    .rest-info-cards { grid-template-columns: 1fr 1fr; }
+    .rooms-grid { grid-template-columns: 1fr; }
+    .hotel-amenities { grid-template-columns: 1fr 1fr; }
+    .booking-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .gallery-strip { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .gallery-item { height: 180px; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── ALMOND BRANCH BACKGROUND ── */
+  .almond-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .almond-bg svg { position: absolute; }
+  .branch-left {
+    bottom: -40px; left: -60px;
+    width: 560px;
+    opacity: 0.09;
+    animation: almondSway 4s ease-in-out infinite;
+    transform-origin: 8% 100%;
+  }
+  .branch-right {
+    top: -50px; right: -70px;
+    width: 520px;
+    opacity: 0.08;
+    animation: almondSway 7s ease-in-out infinite reverse;
+    transform-origin: 92% 0%;
+  }
+  @keyframes almondSway {
+    0%, 100% { transform: rotate(0deg); }
+    30%       { transform: rotate(6deg); }
+    70%       { transform: rotate(-4deg); }
+  }
+  nav     { position: fixed; z-index: 100; }
+  section { position: relative; z-index: 1; }
+  footer  { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<!-- ── ALMOND BRANCH BACKGROUND ── -->
+<div class="almond-bg" aria-hidden="true">
+
+  <!-- Left branch: warm gold, bottom-left -->
+  <svg class="branch-left" viewBox="0 0 500 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M30 420 C80 340 120 280 160 220 C200 160 240 120 300 80 C340 52 380 30 440 10" stroke="#C8A97E" stroke-width="5" stroke-linecap="round"/>
+    <path d="M100 340 C70 300 60 260 80 220" stroke="#C8A97E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M160 260 C130 230 110 190 130 150" stroke="#C8A97E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M220 200 C200 165 200 130 220 100" stroke="#C8A97E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M290 130 C320 100 350 90 380 95" stroke="#C8A97E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M340 80 C360 50 390 40 420 45" stroke="#C8A97E" stroke-width="2" stroke-linecap="round"/>
+    <!-- Almonds -->
+    <ellipse cx="82" cy="215" rx="12" ry="18" fill="#C8A97E" transform="rotate(-30 82 215)"/>
+    <ellipse cx="82" cy="215" rx="8" ry="13" fill="#B8860B" transform="rotate(-30 82 215)"/>
+    <ellipse cx="131" cy="146" rx="11" ry="17" fill="#C8A97E" transform="rotate(-15 131 146)"/>
+    <ellipse cx="131" cy="146" rx="7" ry="12" fill="#B8860B" transform="rotate(-15 131 146)"/>
+    <ellipse cx="222" cy="97" rx="10" ry="16" fill="#C8A97E" transform="rotate(10 222 97)"/>
+    <ellipse cx="222" cy="97" rx="6" ry="11" fill="#B8860B" transform="rotate(10 222 97)"/>
+    <ellipse cx="382" cy="93" rx="10" ry="15" fill="#C8A97E" transform="rotate(-20 382 93)"/>
+    <ellipse cx="382" cy="93" rx="6" ry="10" fill="#B8860B" transform="rotate(-20 382 93)"/>
+    <!-- Leaves -->
+    <path d="M95 330 C85 315 90 300 105 308 C110 318 105 330 95 330Z" fill="#C8A97E"/>
+    <path d="M112 328 C125 315 128 300 118 305 C110 313 108 328 112 328Z" fill="#B8860B"/>
+    <path d="M148 252 C138 237 143 222 158 230 C163 240 158 252 148 252Z" fill="#C8A97E"/>
+    <path d="M165 250 C178 237 181 222 171 227 C163 235 161 250 165 250Z" fill="#B8860B"/>
+    <path d="M208 192 C198 177 203 162 218 170 C223 180 218 192 208 192Z" fill="#C8A97E"/>
+    <path d="M225 190 C238 177 241 162 231 167 C223 175 221 190 225 190Z" fill="#B8860B"/>
+    <path d="M295 122 C282 110 284 94 298 100 C304 110 300 122 295 122Z" fill="#C8A97E"/>
+    <path d="M310 118 C322 105 322 89 310 96 C303 106 305 118 310 118Z" fill="#B8860B"/>
+    <!-- Buds -->
+    <circle cx="60" cy="308" r="5" fill="#F9F5EE" stroke="#C8A97E" stroke-width="1.5"/>
+    <circle cx="60" cy="308" r="2.5" fill="#C8A97E"/>
+    <circle cx="170" cy="198" r="5" fill="#F9F5EE" stroke="#C8A97E" stroke-width="1.5"/>
+    <circle cx="170" cy="198" r="2.5" fill="#C8A97E"/>
+    <circle cx="350" cy="88" r="4" fill="#F9F5EE" stroke="#C8A97E" stroke-width="1.5"/>
+    <circle cx="350" cy="88" r="2" fill="#C8A97E"/>
+    <circle cx="435" cy="42" r="4" fill="#F9F5EE" stroke="#C8A97E" stroke-width="1.5"/>
+    <circle cx="435" cy="42" r="2" fill="#C8A97E"/>
+  </svg>
+
+  <!-- Right branch: deep brown, top-right -->
+  <svg class="branch-right" viewBox="0 0 500 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M470 0 C420 60 380 120 340 180 C300 240 260 280 200 320 C160 348 120 370 60 390" stroke="#5C3A1E" stroke-width="5" stroke-linecap="round"/>
+    <path d="M400 80 C430 120 440 160 420 200" stroke="#5C3A1E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M340 140 C370 170 390 210 370 250" stroke="#5C3A1E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M280 200 C300 235 300 270 280 300" stroke="#5C3A1E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M210 260 C180 290 150 300 120 295" stroke="#5C3A1E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M160 310 C140 340 110 350 80 345" stroke="#5C3A1E" stroke-width="2" stroke-linecap="round"/>
+    <!-- Almonds -->
+    <ellipse cx="418" cy="202" rx="12" ry="18" fill="#5C3A1E" transform="rotate(30 418 202)"/>
+    <ellipse cx="418" cy="202" rx="8" ry="13" fill="#C8A97E" transform="rotate(30 418 202)"/>
+    <ellipse cx="369" cy="253" rx="11" ry="17" fill="#5C3A1E" transform="rotate(15 369 253)"/>
+    <ellipse cx="369" cy="253" rx="7" ry="12" fill="#C8A97E" transform="rotate(15 369 253)"/>
+    <ellipse cx="278" cy="303" rx="10" ry="16" fill="#5C3A1E" transform="rotate(-10 278 303)"/>
+    <ellipse cx="278" cy="303" rx="6" ry="11" fill="#C8A97E" transform="rotate(-10 278 303)"/>
+    <ellipse cx="118" cy="297" rx="10" ry="15" fill="#5C3A1E" transform="rotate(20 118 297)"/>
+    <ellipse cx="118" cy="297" rx="6" ry="10" fill="#C8A97E" transform="rotate(20 118 297)"/>
+    <!-- Leaves -->
+    <path d="M405 92 C415 107 410 122 395 114 C390 104 395 92 405 92Z" fill="#5C3A1E"/>
+    <path d="M388 94 C375 107 372 122 382 117 C390 109 392 94 388 94Z" fill="#C8A97E"/>
+    <path d="M352 152 C362 167 357 182 342 174 C337 164 342 152 352 152Z" fill="#5C3A1E"/>
+    <path d="M335 154 C322 167 319 182 329 177 C337 169 339 154 335 154Z" fill="#C8A97E"/>
+    <path d="M292 208 C302 223 297 238 282 230 C277 220 282 208 292 208Z" fill="#5C3A1E"/>
+    <path d="M275 210 C262 223 259 238 269 233 C277 225 279 210 275 210Z" fill="#C8A97E"/>
+    <!-- Buds -->
+    <circle cx="440" cy="148" r="5" fill="#FAF0E6" stroke="#5C3A1E" stroke-width="1.5"/>
+    <circle cx="440" cy="148" r="2.5" fill="#5C3A1E"/>
+    <circle cx="330" cy="208" r="5" fill="#FAF0E6" stroke="#5C3A1E" stroke-width="1.5"/>
+    <circle cx="330" cy="208" r="2.5" fill="#5C3A1E"/>
+    <circle cx="150" cy="302" r="4" fill="#FAF0E6" stroke="#5C3A1E" stroke-width="1.5"/>
+    <circle cx="150" cy="302" r="2" fill="#5C3A1E"/>
+    <circle cx="65" cy="348" r="4" fill="#FAF0E6" stroke="#5C3A1E" stroke-width="1.5"/>
+    <circle cx="65" cy="348" r="2" fill="#5C3A1E"/>
+  </svg>
+
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">
+  <img src="logo.jpg" alt="Bodom Logo" style="width:56px; height: 56px; object-fit:contain; vertical-align:middle; margin-right:8px;">
+</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#brands" data-i18n="nav_about">Biz haqimizda</a></li>
+    <li><a href="#restaurant" data-i18n="nav_rest">Restoran</a></li>
+    <li><a href="#hotel" data-i18n="nav_hotel">Mehmonxona</a></li>
+    <li><a href="#booking" data-i18n="nav_book">Bron qilish</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">Aloqa</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <p class="hero-eyebrow" data-i18n="hero_eyebrow">Toshkent · O'zbekiston</p>
+  <h1>Bodom<br><em data-i18n="hero_tagline">Taom & Dam</em></h1>
+  <p class="hero-sub" data-i18n="hero_sub">Milliy taomlar va zamonaviy mehmonxona — bir nom ostida yig'ilgan ikki dunyo.</p>
+  <div class="hero-ctas">
+    <a href="#restaurant" class="btn-primary" data-i18n="hero_cta1">Menyu ko'rish</a>
+    <a href="#booking" class="btn-outline" data-i18n="hero_cta2">Xona bron qilish</a>
+  </div>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- ── BRANDS ── -->
+<section id="brands" style="background: var(--white); padding: 100px 5vw;">
+  <div class="fade-in">
+    <p class="section-label" data-i18n="brands_label">Brendlar</p>
+    <h2 class="section-title" data-i18n="brands_title">Bir tomir, ikki yo'nalish</h2>
+    <p class="section-sub" data-i18n="brands_sub">Bodom — ta'm va tashrif uchun yaratilgan manzil.</p>
+  </div>
+  <div class="brands-grid fade-in">
+    <div class="brand-card">
+      <div class="brand-num">01</div>
+      <div class="brand-icon rest">🍽️</div>
+      <h3 data-i18n="rest_name">Bodom Milliy Taomlar</h3>
+      <p data-i18n="rest_desc">An'anaviy o'zbek oshxonasi — yangi ko'rinishda. Har bir taom avloddan-avlodga o'tgan retseptlar asosida tayyorlanadi.</p>
+      <a href="#restaurant" class="brand-link" data-i18n="rest_link">Menyuni ko'rish →</a>
+    </div>
+    <div class="brand-card">
+      <div class="brand-num">02</div>
+      <div class="brand-icon hotel">🏨</div>
+      <h3 data-i18n="hotel_name">Bodom Hotel</h3>
+      <p data-i18n="hotel_desc">Zamonaviy qulaylik va o'zbek mehmondo'stligi uyg'unlashgan mehmonxona. Har bir xona dam olish uchun maxsus yaratilgan.</p>
+      <a href="#hotel" class="brand-link" data-i18n="hotel_link">Xonalarni ko'rish →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESTAURANT ── -->
+<section id="restaurant" class="restaurant-section">
+  <div class="fade-in">
+    <p class="section-label" data-i18n="rest_label">Milliy Taomlar</p>
+    <h2 class="section-title" data-i18n="rest_title">Menyumiz</h2>
+    <p class="section-sub" data-i18n="rest_title_sub">Oshxonamizda faqat toza mahalliy mahsulotlardan foydalaniladi.</p>
+  </div>
+
+  <div class="rest-layout fade-in">
+    <div>
+      <div class="menu-category">
+        <p class="menu-cat-title" data-i18n="cat_main">Asosiy taomlar</p>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Osh (Palov)</div>
+            <div class="menu-item-desc" data-i18n="dish_palov_desc">Samarqand uslubida</div>
+          </div>
+          <div class="menu-item-price">45 000 so'm</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Shashlik</div>
+            <div class="menu-item-desc" data-i18n="dish_shashlik_desc">Qo'y go'shtidan, tandirda</div>
+          </div>
+          <div class="menu-item-price">65 000 so'm</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Dimlama</div>
+            <div class="menu-item-desc" data-i18n="dish_dimlama_desc">Mavsumiy sabzavotlar bilan</div>
+          </div>
+          <div class="menu-item-price">55 000 so'm</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Lagʻmon</div>
+            <div class="menu-item-desc" data-i18n="dish_laghmon_desc">Qo'lda yoyganligi bilan</div>
+          </div>
+          <div class="menu-item-price">40 000 so'm</div>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <p class="menu-cat-title" data-i18n="cat_soups">Sho'rvalar</p>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Mastava</div>
+            <div class="menu-item-desc" data-i18n="dish_mastava_desc">Qo'zi go'shti bilan</div>
+          </div>
+          <div class="menu-item-price">30 000 so'm</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Mosho'rda</div>
+            <div class="menu-item-desc" data-i18n="dish_moshorva_desc">Mosh va go'sht</div>
+          </div>
+          <div class="menu-item-price">28 000 so'm</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="rest-info-cards">
+        <div class="info-card">
+          <p class="info-card-label" data-i18n="info_hours">Ish vaqti</p>
+          <p class="info-card-value">08:00 – 23:00</p>
+        </div>
+        <div class="info-card">
+          <p class="info-card-label" data-i18n="info_seats">O'rinlar</p>
+          <p class="info-card-value" data-i18n="seats_val">120 kishi</p>
+        </div>
+        <div class="info-card">
+          <p class="info-card-label" data-i18n="info_catering">Catering</p>
+          <p class="info-card-value" data-i18n="catering_val">Mavjud</p>
+        </div>
+        <div class="info-card">
+          <p class="info-card-label" data-i18n="info_delivery">Yetkazib berish</p>
+          <p class="info-card-value" data-i18n="delivery_val">Bor</p>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <p class="menu-cat-title" data-i18n="cat_drinks">Ichimliklar</p>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="drink_green">Ko'k choy</div>
+          </div>
+          <div class="menu-item-price">8 000 so'm</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="drink_kefir">Qatiq (Ayron)</div>
+          </div>
+          <div class="menu-item-price">10 000 so'm</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="drink_kompot">Kompot</div>
+          </div>
+          <div class="menu-item-price">12 000 so'm</div>
+        </div>
+      </div>
+
+      <a href="#booking" class="btn-primary" style="margin-top:8px;" data-i18n="rest_book_btn">Stol bron qilish</a>
+    </div>
+  </div>
+
+  <!-- Gallery -->
+  <div class="gallery-strip fade-in">
+    <div class="gallery-item" data-caption="Bodom Milliy Taomlar" style="background: linear-gradient(135deg, #f5e6c8 0%, #e8c88a 100%);">🍲</div>
+    <div class="gallery-item" data-caption="Tandirdan chiqgan non" style="background: linear-gradient(135deg, #e8d5a3 0%, #c9a96e 100%);">🫓</div>
+    <div class="gallery-item" data-caption="An'anaviy choyxona" style="background: linear-gradient(135deg, #d4c5a9 0%, #b89b72 100%);">☕</div>
+  </div>
+</section>
+
+<!-- ── HOTEL ── -->
+<section id="hotel" class="hotel-section">
+  <div class="fade-in">
+    <p class="section-label" data-i18n="hotel_label">Mehmonxona</p>
+    <h2 class="section-title" data-i18n="hotel_title">Bodom Hotel</h2>
+    <p class="section-sub" data-i18n="hotel_title_sub">Qulaylik va nafosatning uyg'unligi — dam olish uchun eng yaxshi joy.</p>
+  </div>
+
+  <div class="rooms-grid fade-in">
+    <div class="room-card">
+      <div class="room-img-placeholder" data-label="Standard">🛏️</div>
+      <div class="room-body">
+        <p class="room-name" data-i18n="room1_name">Standart xona</p>
+        <p class="room-desc" data-i18n="room1_desc">Ikkita yoki bitta katta karavot, zamonaviy hammom, shahar manzarasi.</p>
+        <div class="room-features">
+          <span class="room-feat">Wi-Fi</span>
+          <span class="room-feat">TV</span>
+          <span class="room-feat" data-i18n="feat_ac">Konditsioner</span>
+        </div>
+        <p class="room-price">450 000 <span data-i18n="per_night">so'm / kecha</span></p>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img-placeholder" data-label="Deluxe">🛎️</div>
+      <div class="room-body">
+        <p class="room-name" data-i18n="room2_name">Deluxe xona</p>
+        <p class="room-desc" data-i18n="room2_desc">Keng yotoqxona, mini-bar, premium yostiqlar, premium hammom mahsulotlari.</p>
+        <div class="room-features">
+          <span class="room-feat">Wi-Fi</span>
+          <span class="room-feat">Mini-bar</span>
+          <span class="room-feat" data-i18n="feat_bath">Vanna</span>
+        </div>
+        <p class="room-price">750 000 <span data-i18n="per_night">so'm / kecha</span></p>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img-placeholder" data-label="Suite">✨</div>
+      <div class="room-body">
+        <p class="room-name" data-i18n="room3_name">Suite</p>
+        <p class="room-desc" data-i18n="room3_desc">Alohida yashash xonasi, panorama oyna, VIP xizmat, restoran ustunligi.</p>
+        <div class="room-features">
+          <span class="room-feat">Butler</span>
+          <span class="room-feat">Jacuzzi</span>
+          <span class="room-feat">Panorama</span>
+        </div>
+        <p class="room-price">1 200 000 <span data-i18n="per_night">so'm / kecha</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-amenities fade-in">
+    <div class="amenity">
+      <div class="amenity-icon">🅿️</div>
+      <p class="amenity-name" data-i18n="am_parking">Bepul avtoturargoh</p>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">🍳</div>
+      <p class="amenity-name" data-i18n="am_breakfast">Nonushta kiritilgan</p>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">📶</div>
+      <p class="amenity-name" data-i18n="am_wifi">Tezkor Wi-Fi</p>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">🧹</div>
+      <p class="amenity-name" data-i18n="am_clean">Kunlik tozalash</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING ── -->
+<section id="booking" class="booking-section">
+  <div class="fade-in">
+    <p class="section-label" data-i18n="book_label">Bron qilish</p>
+    <h2 class="section-title" data-i18n="book_title">Bugun band qiling</h2>
+    <p class="section-sub" style="margin: 0 auto;" data-i18n="book_sub">Stol yoki xona uchun onlayn ariza yuboring — biz siz bilan bog'lanamiz.</p>
+  </div>
+
+  <div class="booking-grid">
+    <div class="booking-card fade-in">
+      <h4 data-i18n="book_rest_title">🍽️ Stol bron qilish</h4>
+      <p data-i18n="book_rest_desc">Katta davra yoki ikki kishilik kechki ovqat — joy qoldiring.</p>
+      <div class="booking-form-row">
+        <label data-i18n="form_name">Ism-familiya</label>
+        <input type="text" placeholder="Asilbek Yusupov">
+      </div>
+      <div class="booking-form-row">
+        <label data-i18n="form_phone">Telefon raqam</label>
+        <input type="tel" placeholder="+998 90 000 00 00">
+      </div>
+      <div class="booking-form-row">
+        <label data-i18n="form_date">Sana</label>
+        <input type="date">
+      </div>
+      <div class="booking-form-row">
+        <label data-i18n="form_guests">Mehmonlar soni</label>
+        <select>
+          <option>1–2</option>
+          <option>3–5</option>
+          <option>6–10</option>
+          <option data-i18n="guests_more">10+</option>
+        </select>
+      </div>
+      <button class="btn-full" data-i18n="btn_send_rest">Arizani yuborish</button>
+    </div>
+
+    <div class="booking-card fade-in">
+      <h4 data-i18n="book_hotel_title">🏨 Xona bron qilish</h4>
+      <p data-i18n="book_hotel_desc">Kelish va ketish sanasini tanlang, xona turini belgilang.</p>
+      <div class="booking-form-row">
+        <label data-i18n="form_name">Ism-familiya</label>
+        <input type="text" placeholder="Asilbek Yusupov">
+      </div>
+      <div class="booking-form-row">
+        <label data-i18n="form_checkin">Kelish sanasi</label>
+        <input type="date">
+      </div>
+      <div class="booking-form-row">
+        <label data-i18n="form_checkout">Ketish sanasi</label>
+        <input type="date">
+      </div>
+      <div class="booking-form-row">
+        <label data-i18n="form_roomtype">Xona turi</label>
+        <select>
+          <option data-i18n="room1_name">Standart xona</option>
+          <option data-i18n="room2_name">Deluxe xona</option>
+          <option data-i18n="room3_name">Suite</option>
+        </select>
+      </div>
+      <button class="btn-full" data-i18n="btn_send_hotel">Arizani yuborish</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="contact-section">
+  <div class="fade-in">
+    <p class="section-label" data-i18n="contact_label">Aloqa</p>
+    <h2 class="section-title" data-i18n="contact_title">Biz bilan bog'laning</h2>
+  </div>
+
+  <div class="contact-grid fade-in">
+    <div>
+      <div style="margin-bottom:40px;">
+        <h3 data-i18n="rest_name">Bodom Milliy Taomlar</h3>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <p class="contact-row-label" data-i18n="cont_address">Manzil</p>
+            <p class="contact-row-val" data-i18n="rest_address">Toshkent, Yunusobod tumani, Chingiz Aytmatov koʻchasi, 66-uy</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div>
+            <p class="contact-row-label" data-i18n="cont_phone">Telefon</p>
+            <p class="contact-row-val">+998 71 234 56 78</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <p class="contact-row-label" data-i18n="info_hours">Ish vaqti</p>
+            <p class="contact-row-val">08:00 – 23:00</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 data-i18n="hotel_name">Bodom Hotel</h3>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <p class="contact-row-label" data-i18n="cont_address">Manzil</p>
+            <p class="contact-row-val" data-i18n="hotel_address">Toshkent, Yunusobod tumani, Chingiz Aytmatov koʻchasi, 66-uy</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div>
+            <p class="contact-row-label" data-i18n="cont_phone">Telefon</p>
+            <p class="contact-row-val">+998 71 987 65 43</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <p class="contact-row-label">Email</p>
+            <p class="contact-row-val">info@bodom.uz</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrapper">
+      <iframe
+        src="https://maps.google.com/maps?q=87PV%2BW7H+Tashkent+Uzbekistan&output=embed&z=18"
+        width="100%" height="100%"
+        style="border:0; border-radius:16px;"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Bodom — Chingiz Aytmatov ko'chasi 66, Toshkent">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <p class="footer-brand-name">Bod<span>o</span>m</p>
+      <p class="footer-brand-desc" data-i18n="footer_desc">Milliy ta'm va zamonaviy qulaylik — Toshkentning yuragida.</p>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="footer_rest">Restoran</h5>
+      <ul>
+        <li><a href="#restaurant" data-i18n="nav_rest_menu">Menyu</a></li>
+        <li><a href="#booking" data-i18n="footer_book_table">Stol bron qilish</a></li>
+        <li><a href="#contact" data-i18n="info_catering">Catering</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="footer_hotel">Hotel</h5>
+      <ul>
+        <li><a href="#hotel" data-i18n="footer_rooms">Xonalar</a></li>
+        <li><a href="#booking" data-i18n="footer_book_room">Xona bron qilish</a></li>
+        <li><a href="#contact" data-i18n="footer_contacts">Aloqa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Social</h5>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-i18n="footer_copy">© 2025 Bodom. Barcha huquqlar himoyalangan.</p>
+    <p style="font-size:12px; opacity:0.4;" data-i18n="footer_dev">Frontend: sizning nomingiz</p>
+  </div>
+</footer>
+
+<script>
+// ── i18n ──
+const translations = {
+  uz: {
+    nav_about: "Biz haqimizda", nav_rest: "Restoran", nav_hotel: "Mehmonxona",
+    nav_book: "Bron qilish", nav_contact: "Aloqa",
+    hero_eyebrow: "Toshkent · O'zbekiston",
+    hero_tagline: "Taom & Dam",
+    hero_sub: "Milliy taomlar va zamonaviy mehmonxona — bir nom ostida yig'ilgan ikki dunyo.",
+    hero_cta1: "Menyu ko'rish", hero_cta2: "Xona bron qilish",
+    brands_label: "Brendlar", brands_title: "Bir tomir, ikki yo'nalish",
+    brands_sub: "Bodom — ta'm va tashrif uchun yaratilgan manzil.",
+    rest_name: "Bodom Milliy Taomlar", rest_desc: "An'anaviy o'zbek oshxonasi — yangi ko'rinishda. Har bir taom avloddan-avlodga o'tgan retseptlar asosida tayyorlanadi.",
+    rest_link: "Menyuni ko'rish →",
+    hotel_name: "Bodom Hotel", hotel_desc: "Zamonaviy qulaylik va o'zbek mehmondo'stligi uyg'unlashgan mehmonxona. Har bir xona dam olish uchun maxsus yaratilgan.",
+    hotel_link: "Xonalarni ko'rish →",
+    rest_label: "Milliy Taomlar", rest_title: "Menyumiz",
+    rest_title_sub: "Oshxonamizda faqat toza mahalliy mahsulotlardan foydalaniladi.",
+    cat_main: "Asosiy taomlar", cat_soups: "Sho'rvalar", cat_drinks: "Ichimliklar",
+    dish_palov_desc: "Samarqand uslubida", dish_shashlik_desc: "Qo'y go'shtidan, tandirda",
+    dish_dimlama_desc: "Mavsumiy sabzavotlar bilan", dish_laghmon_desc: "Qo'lda yoyganligi bilan",
+    dish_mastava_desc: "Qo'zi go'shti bilan", dish_moshorva_desc: "Mosh va go'sht",
+    drink_green: "Ko'k choy", drink_kefir: "Qatiq (Ayron)", drink_kompot: "Kompot",
+    info_hours: "Ish vaqti", info_seats: "O'rinlar", seats_val: "120 kishi",
+    info_catering: "Catering", catering_val: "Mavjud",
+    info_delivery: "Yetkazib berish", delivery_val: "Bor",
+    rest_book_btn: "Stol bron qilish",
+    hotel_label: "Mehmonxona", hotel_title: "Bodom Hotel",
+    hotel_title_sub: "Qulaylik va nafosatning uyg'unligi — dam olish uchun eng yaxshi joy.",
+    room1_name: "Standart xona", room1_desc: "Ikkita yoki bitta katta karavot, zamonaviy hammom, shahar manzarasi.",
+    room2_name: "Deluxe xona", room2_desc: "Keng yotoqxona, mini-bar, premium yostiqlar, premium hammom mahsulotlari.",
+    room3_name: "Suite", room3_desc: "Alohida yashash xonasi, panorama oyna, VIP xizmat, restoran ustunligi.",
+    feat_ac: "Konditsioner", feat_bath: "Vanna", per_night: "so'm / kecha",
+    am_parking: "Bepul avtoturargoh", am_breakfast: "Nonushta kiritilgan",
+    am_wifi: "Tezkor Wi-Fi", am_clean: "Kunlik tozalash",
+    book_label: "Bron qilish", book_title: "Bugun band qiling",
+    book_sub: "Stol yoki xona uchun onlayn ariza yuboring — biz siz bilan bog'lanamiz.",
+    book_rest_title: "🍽️ Stol bron qilish", book_rest_desc: "Katta davra yoki ikki kishilik kechki ovqat — joy qoldiring.",
+    book_hotel_title: "🏨 Xona bron qilish", book_hotel_desc: "Kelish va ketish sanasini tanlang, xona turini belgilang.",
+    form_name: "Ism-familiya", form_phone: "Telefon raqam", form_date: "Sana",
+    form_guests: "Mehmonlar soni", guests_more: "10+",
+    form_checkin: "Kelish sanasi", form_checkout: "Ketish sanasi", form_roomtype: "Xona turi",
+    btn_send_rest: "Arizani yuborish", btn_send_hotel: "Arizani yuborish",
+    contact_label: "Aloqa", contact_title: "Biz bilan bog'laning",
+    cont_address: "Manzil", cont_phone: "Telefon",
+    rest_address: "Toshkent, Yunusobod tumani, Chingiz Aytmatov koʻchasi, 66-uy",
+    hotel_address: "Toshkent, Yunusobod tumani, Chingiz Aytmatov koʻchasi, 66-uy",
+    map_note: "Bu yerga Google Maps joylashadi",
+    map_note2: "Backend dasturchi API kalitini qo'shadi",
+    footer_desc: "Milliy ta'm va zamonaviy qulaylik — Toshkentning yuragida.",
+    footer_rest: "Restoran", footer_hotel: "Hotel",
+    footer_book_table: "Stol bron qilish", footer_book_room: "Xona bron qilish",
+    footer_rooms: "Xonalar", footer_contacts: "Aloqa",
+    nav_rest_menu: "Menyu",
+    footer_copy: "© 2025 Bodom. Barcha huquqlar himoyalangan.",
+    footer_dev: "Frontend: sizning nomingiz"
+  },
+  ru: {
+    nav_about: "О нас", nav_rest: "Ресторан", nav_hotel: "Гостиница",
+    nav_book: "Бронирование", nav_contact: "Контакты",
+    hero_eyebrow: "Ташкент · Узбекистан",
+    hero_tagline: "Вкус & Отдых",
+    hero_sub: "Национальная кухня и современная гостиница — два мира под одним именем.",
+    hero_cta1: "Смотреть меню", hero_cta2: "Забронировать номер",
+    brands_label: "Бренды", brands_title: "Один корень, два направления",
+    brands_sub: "Bodom — место, созданное для вкуса и гостеприимства.",
+    rest_name: "Bodom Milliy Taomlar", rest_desc: "Традиционная узбекская кухня — в новом облике. Каждое блюдо готовится по рецептам, передаваемым из поколения в поколение.",
+    rest_link: "Смотреть меню →",
+    hotel_name: "Bodom Hotel", hotel_desc: "Гостиница, где современный комфорт сочетается с узбекским гостеприимством. Каждый номер создан для полноценного отдыха.",
+    hotel_link: "Смотреть номера →",
+    rest_label: "Национальная кухня", rest_title: "Наше меню",
+    rest_title_sub: "В нашей кухне используются только свежие местные продукты.",
+    cat_main: "Основные блюда", cat_soups: "Супы", cat_drinks: "Напитк и",
+    dish_palov_desc: "По-самаркандски", dish_shashlik_desc: "Из баранины, в тандыре",
+    dish_dimlama_desc: "С сезонными овощами", dish_laghmon_desc: "Ручной раскатки",
+    dish_mastava_desc: "С молодой бараниной", dish_moshorva_desc: "Маш и мясо",
+    drink_green: "Зелёный чай", drink_kefir: "Катык (Айран)", drink_kompot: "Компот",
+    info_hours: "Часы работы", info_seats: "Мест", seats_val: "120 гостей",
+    info_catering: "Кейтеринг", catering_val: "Доступен",
+    info_delivery: "Доставка", delivery_val: "Есть",
+    rest_book_btn: "Забронировать стол",
+    hotel_label: "Гостиница", hotel_title: "Bodom Hotel",
+    hotel_title_sub: "Гармония комфорта и изящества — лучшее место для отдыха.",
+    room1_name: "Стандартный номер", room1_desc: "Двуспальная или раздельные кровати, современная ванная, вид на город.",
+    room2_name: "Делюкс номер", room2_desc: "Просторная спальня, мини-бар, премиум подушки, фирменные принадлежности.",
+    room3_name: "Сюит", room3_desc: "Отдельная гостиная, панорамное окно, VIP-сервис, приоритет в ресторане.",
+    feat_ac: "Кондиционер", feat_bath: "Ванна", per_night: "сум / ночь",
+    am_parking: "Бесплатная парковка", am_breakfast: "Завтрак включён",
+    am_wifi: "Быстрый Wi-Fi", am_clean: "Ежедневная уборка",
+    book_label: "Бронирование", book_title: "Забронируйте сегодня",
+    book_sub: "Отправьте заявку онлайн — мы свяжемся с вами.",
+    book_rest_title: "🍽️ Бронирование стола", book_rest_desc: "Большая компания или ужин на двоих — оставьте место.",
+    book_hotel_title: "🏨 Бронирование номера", book_hotel_desc: "Выберите даты заезда и выезда, укажите тип номера.",
+    form_name: "Имя и фамилия", form_phone: "Номер телефона", form_date: "Дата",
+    form_guests: "Количество гостей", guests_more: "10+",
+    form_checkin: "Дата заезда", form_checkout: "Дата выезда", form_roomtype: "Тип номера",
+    btn_send_rest: "Отправить заявку", btn_send_hotel: "Отправить заявку",
+    contact_label: "Контакты", contact_title: "Свяжитесь с нами",
+    cont_address: "Адрес", cont_phone: "Телефон",
+    rest_address: "Ташкент, Юнусабадский район, улица Чингиза Айтматова, дом 66.",
+    hotel_address: "Ташкент, Юнусабадский район, улица Чингиза Айтматова, дом 66.",
+    map_note: "Здесь будет Google Maps",
+    map_note2: "Бэкенд-разработчик добавит API ключ",
+    footer_desc: "Национальный вкус и современный комфорт — в самом сердце Ташкента.",
+    footer_rest: "Ресторан", footer_hotel: "Гостиница",
+    footer_book_table: "Бронь стола", footer_book_room: "Бронь номера",
+    footer_rooms: "Номера", footer_contacts: "Контакты",
+    nav_rest_menu: "Меню",
+    footer_copy: "© 2025 Bodom. Все права защищены.",
+    footer_dev: "Frontend: ваше имя"
+  },
+  en: {
+    nav_about: "About", nav_rest: "Restaurant", nav_hotel: "Hotel",
+    nav_book: "Book Now", nav_contact: "Contact",
+    hero_eyebrow: "Tashkent · Uzbekistan",
+    hero_tagline: "Taste & Stay",
+    hero_sub: "Authentic national cuisine and modern hotel — two worlds under one name.",
+    hero_cta1: "View Menu", hero_cta2: "Book a Room",
+    brands_label: "Brands", brands_title: "One root, two directions",
+    brands_sub: "Bodom — a destination created for taste and hospitality.",
+    rest_name: "Bodom Milliy Taomlar", rest_desc: "Traditional Uzbek cuisine — reimagined. Every dish is prepared from recipes passed down through generations.",
+    rest_link: "View Menu →",
+    hotel_name: "Bodom Hotel", hotel_desc: "A hotel where modern comfort meets Uzbek hospitality. Every room is designed for the perfect rest.",
+    hotel_link: "View Rooms →",
+    rest_label: "National Cuisine", rest_title: "Our Menu",
+    rest_title_sub: "Our kitchen uses only fresh local ingredients.",
+    cat_main: "Main Dishes", cat_soups: "Soups", cat_drinks: "Beverages",
+    dish_palov_desc: "Samarkand style", dish_shashlik_desc: "Lamb, tandoor-grilled",
+    dish_dimlama_desc: "With seasonal vegetables", dish_laghmon_desc: "Hand-pulled noodles",
+    dish_mastava_desc: "With young lamb", dish_moshorva_desc: "Mung bean & meat",
+    drink_green: "Green Tea", drink_kefir: "Katyk (Ayran)", drink_kompot: "Compote",
+    info_hours: "Opening Hours", info_seats: "Seats", seats_val: "120 guests",
+    info_catering: "Catering", catering_val: "Available",
+    info_delivery: "Delivery", delivery_val: "Available",
+    rest_book_btn: "Reserve a Table",
+    hotel_label: "Hotel", hotel_title: "Bodom Hotel",
+    hotel_title_sub: "Where comfort meets elegance — the finest place to unwind.",
+    room1_name: "Standard Room", room1_desc: "Double or twin beds, modern bathroom, city view.",
+    room2_name: "Deluxe Room", room2_desc: "Spacious bedroom, mini-bar, premium pillows, luxury toiletries.",
+    room3_name: "Suite", room3_desc: "Separate living room, panoramic windows, VIP service, restaurant priority.",
+    feat_ac: "Air Conditioning", feat_bath: "Bathtub", per_night: "som / night",
+    am_parking: "Free Parking", am_breakfast: "Breakfast Included",
+    am_wifi: "High-speed Wi-Fi", am_clean: "Daily Housekeeping",
+    book_label: "Reservations", book_title: "Book Today",
+    book_sub: "Submit an online request — we will get in touch with you.",
+    book_rest_title: "🍽️ Reserve a Table", book_rest_desc: "Large group or intimate dinner — secure your spot.",
+    book_hotel_title: "🏨 Book a Room", book_hotel_desc: "Choose check-in and check-out dates, select your room type.",
+    form_name: "Full Name", form_phone: "Phone Number", form_date: "Date",
+    form_guests: "Number of Guests", guests_more: "10+",
+    form_checkin: "Check-in Date", form_checkout: "Check-out Date", form_roomtype: "Room Type",
+    btn_send_rest: "Submit Request", btn_send_hotel: "Submit Request",
+    contact_label: "Contact", contact_title: "Get in Touch",
+    cont_address: "Address", cont_phone: "Phone",
+    rest_address: "Tashkent, Yunusabad district, Chingiz Aytmatov str. 66",
+    hotel_address: "Tashkent, Yunusabad district, Chingiz Aytmatov str. 66",
+    map_note: "Google Maps will be placed here",
+    map_note2: "Backend developer will add the API key",
+    footer_desc: "National taste and modern comfort — in the heart of Tashkent.",
+    footer_rest: "Restaurant", footer_hotel: "Hotel",
+    footer_book_table: "Book a Table", footer_book_room: "Book a Room",
+    footer_rooms: "Rooms", footer_contacts: "Contact",
+    nav_rest_menu: "Menu",
+    footer_copy: "© 2025 Bodom. All rights reserved.",
+    footer_dev: "Frontend: your name here"
+  }
+};
+
+let currentLang = 'uz';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key]) el.textContent = t[key];
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
+  });
+}
+
+// ── Mobile menu ──
+function toggleMenu() {
+  const links = document.getElementById('navLinks');
+  links.classList.toggle('open');
+}
+
+// ── Scroll animations ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── Smooth nav close on link click ──
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+</script>
+</body>
+</html>
